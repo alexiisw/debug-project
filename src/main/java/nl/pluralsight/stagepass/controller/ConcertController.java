@@ -27,6 +27,11 @@ public class ConcertController {
         return ResponseEntity.ok(concertService.getAllConcerts());
     }
 
+    @GetMapping ("/upcoming")
+    public ResponseEntity<List<Concert>> getUpcomingConcerts(){
+        return ResponseEntity.ok(concertService.getUpcomingConcerts());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Concert> getConcertById(@PathVariable Long id) {
         return concertService.getConcertById(id)

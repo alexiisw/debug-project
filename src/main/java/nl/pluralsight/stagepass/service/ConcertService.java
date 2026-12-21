@@ -21,10 +21,16 @@ public class ConcertService {
         return concertRepository.findAll();
     }
 
+    // FEAT 03: see only future concerts, not ones that already happened
+     public List<Concert> getUpcomingConcerts(){
+        return concertRepository.findByDateAfterOrderByDateAsc(LocalDate.now());
+    }
+
     public Optional<Concert> getConcertById(Long id) {
         return concertRepository.findById(id);
     }
 
+    // FEAT 02: see only concerts by a specific artist
     public List<Concert> getConcertsByArtistId(Long artistId) {
         return concertRepository.findByArtistId(artistId);
     }

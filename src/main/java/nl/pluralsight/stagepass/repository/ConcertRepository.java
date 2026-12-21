@@ -9,5 +9,8 @@ import java.util.List;
 
 @Repository
 public interface ConcertRepository extends JpaRepository<Concert, Long> {
+    //Feat 02
     List<Concert> findByArtistId(Long artistId); //Spring Data JPA generates the query for you based on the method name
+    //Feat 03:
+    List<Concert> findByDateAfterOrderByDateAsc(LocalDate date); //
 }
