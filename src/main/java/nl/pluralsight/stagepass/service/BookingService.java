@@ -41,13 +41,13 @@ public class BookingService {
         Concert concert = concertRepository.findById(booking.getConcert().getId())
                 .orElseThrow(() -> new RuntimeException("Concert not found"));
 
-        //ensures there's a positive amount of ticket(s) requested
+        //FEAT 01: ensures there's a positive amount of ticket(s) requested
         if (booking.getNumberOfTickets() <= 0) {
             throw new IllegalArgumentException("Ticket quantity must be positive");
         }
         //ensures there's a positive amount of seat(s) requested
-        if (concert.getAvailableSeats() < booking.getNumberOfTickets()) {
-            throw new IllegalArgumentException("Not enough seats available");
+        if (concert.getAvailableSeats() <= booking.getNumberOfTickets()) {
+            throw new InsufficientSeatsException("Not enough seats available");
         }
 
         // Compute total price - bug 4: will now display true total instead of 0
