@@ -1,5 +1,6 @@
 package nl.pluralsight.stagepass.controller;
 
+import jakarta.validation.Valid;
 import nl.pluralsight.stagepass.model.Concert;
 import nl.pluralsight.stagepass.model.ConcertSummary;
 import nl.pluralsight.stagepass.service.BookingService;
@@ -8,7 +9,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -51,10 +51,10 @@ public class ConcertController {
     }
 
     @PostMapping
-    public ResponseEntity<Concert> createConcert(@RequestBody Concert concert) {
+    public ResponseEntity<Concert> createConcert(@Valid @RequestBody Concert concert) {
         Concert created = concertService.createConcert(concert);
         return ResponseEntity.status(HttpStatus.CREATED).body(created); // Bug 1: fix HTTP status code from 200(OK) to 201(CREATED)
-        // Builds the HTTP response; .status(..): Specifies the HTTP status code;
+        // Builds the HTTP response; .status(...): Specifies the HTTP status code;
         // HttpStatus.CREATED: Spring's constant for 201; .body(created): Includes your saved booking in the response
     }
 

@@ -37,10 +37,10 @@ public class BookingController {
     }
 
     @PostMapping
-    public ResponseEntity<Booking> createBooking(@RequestBody Booking booking) {
+    public ResponseEntity<Booking> createBooking(@Valid @RequestBody Booking booking) {
         Booking created = bookingService.createBooking(booking);
         return ResponseEntity.status(HttpStatus.CREATED).body(created); // Bug 1: fix HTTP status code from 200(OK) to 201(CREATED)
-            // Builds the HTTP response; .status(..): Specifies the HTTP status code;
+            // Builds the HTTP response; .status(...): Specifies the HTTP status code;
             // HttpStatus.CREATED: Spring's constant for 201; .body(created): Includes your saved booking in the response
     }
 

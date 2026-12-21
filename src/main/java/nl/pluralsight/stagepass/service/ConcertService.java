@@ -5,7 +5,10 @@ import nl.pluralsight.stagepass.model.Concert;
 import nl.pluralsight.stagepass.model.ConcertSummary;
 import nl.pluralsight.stagepass.repository.BookingRepository;
 import nl.pluralsight.stagepass.repository.ConcertRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -46,9 +49,10 @@ public class ConcertService {
 
         //Find the concert
         Concert concert = concertRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Concert not found!"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Concert not found!"));
         //searches for the concert(by id), orElseThrow() checks whether the concert exists;
-        // () -> new RuntimeException(...) tells Java what exception to create if the concert isn't found.
+        // new ResponseStatusException(...) explicitly tells Spring to return HTTP 404
+        // while () -> new RuntimeException(...) tells Java what exception to create if the concert isn't found.
 
         //Find all the bookings associated with this concert
         List<Booking> bookings = bookingRepository.findByConcertId(id);//contain all bookings associated with that id
